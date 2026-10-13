@@ -1,0 +1,59 @@
+{
+  "background": "#ADC178",
+  "width": 640,
+  "height": 640,
+  "seed": 41724,
+  "minimumGap": 26,
+  "gridStep": 2,
+  "packingAttempts": 60000,
+  "rotations": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180,
+    195,
+    210,
+    225,
+    240,
+    255,
+    270,
+    285,
+    300,
+    315,
+    330,
+    345
+  ],
+  "leaves": {
+    "leaf_1": {
+      "file": "../assets/leaves/leaf_1.svg",
+      "outlineOffset": [
+        -375,
+        -375
+      ]
+    },
+    "leaf_2": {
+      "file": "../assets/leaves/leaf_2.svg",
+      "outlineOffset": [
+        0,
+        -33.822223
+      ]
+    },
+    "leaf_3": {
+      "file": "../assets/leaves/leaf_3.svg",
+      "outlineOffset": [
+        -375,
+        -375
+      ]
+    }
+  },
+  "scale": 0.6
+}

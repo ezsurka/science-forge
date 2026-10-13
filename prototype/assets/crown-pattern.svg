@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <title>Educational Foundry — densely packed vector leaves</title>
+  <desc>Seamless fixed-size tile using the three supplied SVG leaves. Every leaf has an editable translate, rotate and scale transform. No spirals or blank center.</desc>
+  <defs>
+    <g id="leaf_1" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" transform="translate(-75 -75)">
+<g transform="matrix(1,0,0,1,-150,0)">
+        <g transform="matrix(1,0,0,1,-225,-375)">
+            <path d="M375,500C375,431.011 431.011,375 500,375C513.798,375 525,386.202 525,400C525,413.798 513.798,425 500,425C458.606,425 425,458.606 425,500C425,513.798 413.798,525 400,525C386.202,525 375,513.798 375,500Z" style="fill:rgb(123,143,75);"/>
+        </g>
+    </g>
+    </g>
+    <g id="leaf_2" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" transform="translate(-25.5 -46)">
+<g transform="matrix(1,0,0,1,-300,-58.822223)">
+        <g transform="matrix(1,0,0,1,300,25)">
+            <path d="M-0,112.5C-0,84.17 10.495,58.271 27.805,38.483C28.037,38.218 28.271,37.953 28.506,37.69C30.795,35.307 34.013,33.822 37.575,33.822C44.515,33.822 50.15,39.457 50.15,46.397C50.15,48.953 49.385,51.333 48.073,53.318C47.281,54.18 46.506,55.057 45.749,55.95C32.809,71.206 25,90.948 25,112.5C25,119.399 19.399,125 12.5,125C5.601,125 -0,119.399 -0,112.5Z" style="fill:rgb(221,229,182);"/>
+        </g>
+    </g>
+    </g>
+    <g id="leaf_3" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" transform="translate(-75 -75)">
+<g transform="matrix(1,0,0,1,-375,-375)">
+        <path d="M375,500C375,431.011 431.011,375 500,375C513.798,375 525,386.202 525,400C525,413.798 513.798,425 500,425C458.606,425 425,458.606 425,500C425,513.798 413.798,525 400,525C386.202,525 375,513.798 375,500Z" style="fill:rgb(123,143,75);"/>
+    </g>
+    <g transform="matrix(1,0,0,1,12.5,12.5)">
+        <path d="M-0,112.5C-0,84.17 10.495,58.271 27.805,38.483C28.037,38.218 28.271,37.953 28.506,37.69C30.795,35.307 34.013,33.822 37.575,33.822C44.515,33.822 50.15,39.457 50.15,46.397C50.15,48.953 49.385,51.333 48.073,53.318C47.281,54.18 46.506,55.057 45.749,55.95C32.809,71.206 25,90.948 25,112.5C25,119.399 19.399,125 12.5,125C5.601,125 -0,119.399 -0,112.5Z" style="fill:rgb(221,229,182);"/>
+    </g>
+    </g>
+    <g id="leaf-layout">
+  <g id="leaf-1" transform="translate(374 88) rotate(285) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-2" transform="translate(596 130) rotate(30) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-3" transform="translate(28 536) rotate(195) scale(0.6)"><use href="#leaf_3"/></g>
+  <g id="leaf-4" transform="translate(452 558) rotate(180) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-5" transform="translate(326 436) rotate(180) scale(0.6)"><use href="#leaf_3"/></g>
+  <g id="leaf-6" transform="translate(120 160) rotate(0) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-7" transform="translate(192 36) rotate(135) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-8" transform="translate(334 220) rotate(300) scale(0.6)"><use href="#leaf_3"/></g>
+  <g id="leaf-9" transform="translate(14 260) rotate(165) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-10" transform="translate(268 158) rotate(165) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-11" transform="translate(540 442) rotate(30) scale(0.6)"><use href="#leaf_3"/></g>
+  <g id="leaf-12" transform="translate(446 250) rotate(300) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-13" transform="translate(574 42) rotate(120) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-14" transform="translate(198 366) rotate(255) scale(0.6)"><use href="#leaf_3"/></g>
+  <g id="leaf-15" transform="translate(584 264) rotate(150) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-16" transform="translate(48 26) rotate(45) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-17" transform="translate(190 480) rotate(210) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-18" transform="translate(314 4) rotate(60) scale(0.6)"><use href="#leaf_3"/></g>
+  <g id="leaf-19" transform="translate(76 422) rotate(120) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-20" transform="translate(528 10) rotate(345) scale(0.6)"><use href="#leaf_3"/></g>
+  <g id="leaf-21" transform="translate(206 180) rotate(315) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-22" transform="translate(436 150) rotate(225) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-23" transform="translate(296 330) rotate(45) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-24" transform="translate(316 544) rotate(240) scale(0.6)"><use href="#leaf_3"/></g>
+  <g id="leaf-25" transform="translate(454 360) rotate(210) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-26" transform="translate(430 490) rotate(345) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-27" transform="translate(98 262) rotate(180) scale(0.6)"><use href="#leaf_3"/></g>
+  <g id="leaf-28" transform="translate(632 484) rotate(315) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-29" transform="translate(166 530) rotate(240) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-30" transform="translate(512 224) rotate(120) scale(0.6)"><use href="#leaf_3"/></g>
+  <g id="leaf-31" transform="translate(106 366) rotate(135) scale(0.6)"><use href="#leaf_2"/></g>
+  <g id="leaf-32" transform="translate(72 138) rotate(345) scale(0.6)"><use href="#leaf_1"/></g>
+  <g id="leaf-33" transform="translate(624 356) rotate(210) scale(0.6)"><use href="#leaf_3"/></g>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="#ADC178"/>
+  <use href="#leaf-layout" transform="translate(-640 -640)"/>
+  <use href="#leaf-layout" transform="translate(0 -640)"/>
+  <use href="#leaf-layout" transform="translate(640 -640)"/>
+  <use href="#leaf-layout" transform="translate(-640 0)"/>
+  <use href="#leaf-layout" transform="translate(0 0)"/>
+  <use href="#leaf-layout" transform="translate(640 0)"/>
+  <use href="#leaf-layout" transform="translate(-640 640)"/>
+  <use href="#leaf-layout" transform="translate(0 640)"/>
+  <use href="#leaf-layout" transform="translate(640 640)"/>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "leaves": 33,
+  "size": [
+    640,
+    640
+  ],
+  "sharedScale": 0.6,
+  "leafRatio": "1:1:1",
+  "targetMinimumGap": 26,
+  "measuredNearestGaps": {
+    "min": 28.782,
+    "max": 43.165
+  },
+  "leafTypes": {
+    "leaf_1": 11,
+    "leaf_2": 11,
+    "leaf_3": 11
+  }
+}

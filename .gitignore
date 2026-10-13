@@ -1,0 +1,4 @@
+.vercel/
+*.af~lock~
+*.af~lock~*
+.DS_Store
