@@ -1,4 +1,5 @@
 .vercel/
+*.af
 *.af~lock~
 *.af~lock~*
 .DS_Store

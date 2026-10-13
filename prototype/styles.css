@@ -1,3 +1,46 @@
+@font-face {
+  font-family: "Philosopher";
+  src: url("fonts/Philosopher-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Philosopher";
+  src: url("fonts/Philosopher-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Philosopher";
+  src: url("fonts/Philosopher-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Philosopher";
+  src: url("fonts/Philosopher-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mulish";
+  src: url("fonts/Mulish-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mulish";
+  src: url("fonts/Mulish-Italic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --forest: #142c24;
@@ -14,7 +57,9 @@
   --tree-width: 325px;
   --trunk-art-x: 797.9px;
   --tree-repeat-height: 1080px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Desktop size of the four root buttons. Narrow screens set this again in the media queries. */
+  --nav-button-font-size: 2rem;
+  font-family: "Mulish", system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   color: var(--paper);
@@ -28,7 +73,7 @@ a { color: inherit; text-underline-offset: .25em; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.12; letter-spacing: -.035em; }
+h1, h2, h3 { font-family: "Philosopher", Georgia, serif; font-weight: 400; line-height: 1.12; letter-spacing: -.035em; }
 h1 { font-size: clamp(2.6rem, 6.5vw, 6rem); }
 h2 { font-size: clamp(2.2rem, 4.3vw, 4.6rem); }
 h3 { font-size: clamp(1.7rem, 2.6vw, 2.6rem); }
@@ -81,7 +126,7 @@ svg { display: block; }
 .foliage.has-whole-leaves .crown-leaves { display: block; }
 .masthead { color: var(--paper); width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; position: relative; }
 .wordmark { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; font-size: .9rem; font-weight: 600; padding: .45rem .75rem; border-radius: .2rem; background: transparent; }
-.brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; font: italic 1.7rem Georgia, serif; border: 1px solid #f0ead280; border-radius: 50%; }
+.brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; font: italic 1.7rem "Philosopher", serif; border: 1px solid #f0ead280; border-radius: 50%; }
 .shortcut { min-height: 44px; display: inline-flex; gap: 1rem; align-items: center; padding: .6rem 1rem; border: 1px solid #f6f1e580; border-radius: .2rem; background: transparent; font-size: .85rem; }
 .hero-copy { text-align: center; margin: auto; padding: clamp(2rem, 6vw, 5rem) 1.3rem; width: min(100%, 66rem); background: transparent; }
 .hero-copy .eyebrow { color: var(--ink); margin-bottom: 2rem; }
@@ -120,16 +165,16 @@ svg { display: block; }
 /* Both supplied root pieces retain their shared 1920 px coordinate system.
    The lower 0.79 px of the ground export is blank; trim it at the joining edge. */
 .ground { position: relative; height: 356.21px; overflow: clip; background: linear-gradient(var(--sky) 156.21px, var(--earth) 156.21px); }
-.ground-art, .menu-art { position: absolute; top: 0; left: var(--root-art-left); display: block; width: 1920px; max-width: none; pointer-events: none; }
-.ground-art { height: 357px; }
+.ground-art, .ground-grass, .menu-art { position: absolute; top: 0; left: var(--root-art-left); display: block; width: 1920px; max-width: none; pointer-events: none; }
+.ground-art, .ground-grass { height: 357px; }
 .menu-art { height: 100px; }
 
 #navigation-sentinel { height: 1px; margin-bottom: -1px; }
 .root-navigation { position: sticky; top: 0; z-index: 10; overflow: clip; background: var(--earth); }
 .navigation-inner { position: relative; left: var(--root-art-left); width: 1920px; height: 100px; }
-.navigation-inner a { position: absolute; left: var(--button-x); bottom: 0; width: var(--button-width); height: var(--button-height); display: grid; place-items: center; color: var(--accent); text-decoration: none; text-align: center; font-size: 1rem; }
+.navigation-inner a { container-type: inline-size; position: absolute; left: var(--button-x); bottom: 0; width: var(--button-width); height: var(--button-height); display: grid; place-items: center; color: var(--accent); text-decoration: none; text-align: center; font-family: "Philosopher", Georgia, serif; font-size: var(--nav-button-font-size); line-height: 1.05; }
 .navigation-inner a img { display: block; width: 100%; height: auto; }
-.navigation-inner a span { position: absolute; inset: 20% 8% 0; display: grid; place-items: center; }
+.navigation-inner a span { position: absolute; inset: 20% 8% 0; display: grid; place-items: center; font-size: min(1em, 12cqi); white-space: nowrap; }
 .navigation-inner a:hover img, .navigation-inner a:focus-visible img { filter: brightness(1.13); }
 .navigation-inner a:focus-visible { outline-offset: -5px; }
 .root-navigation.is-stuck { box-shadow: 0 5px 20px #00000018; }
@@ -137,7 +182,8 @@ svg { display: block; }
 /* The native positions fit wide screens. Reflow links before any are cropped. */
 @media (max-width: 1359px) {
   .navigation-inner { left: auto; width: 100%; height: auto; min-height: 100px; padding: 12px 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 12px; }
-  .navigation-inner a { position: relative; left: auto; width: 100%; height: auto; min-height: 44px; font-size: .9rem; }
+  :root { --nav-button-font-size: 1.8rem; }
+  .navigation-inner a { position: relative; left: auto; width: 100%; height: auto; min-height: 44px; }
   .navigation-inner a img { align-self: end; }
 }
 
@@ -162,15 +208,29 @@ svg { display: block; }
 .airflow i { width: 95px; height: 24px; border-top: 1px solid currentColor; border-radius: 50%; top: 23px; left: 2px; transform: rotate(-12deg); }
 .airflow i:nth-child(2) { top: 40px; }
 .airflow i:nth-child(3) { top: 57px; }
-.approach-section { max-width: none; padding-inline: max(1.5rem, calc((100vw - 1072px) / 2)); background: var(--paper); color: var(--ink); }
-.approach-section .eyebrow { color: var(--ink); }
-.approach-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; font-size: 1.12rem; }
-.studio-section > p:not(.eyebrow) { font-size: 1.12rem; margin-top: 2rem; }
-.contact-section { border-top: 1px solid #f0ead245; }
-.contact-section h2 { margin-bottom: 1.7rem; }
+.white-section { max-width: none; padding-inline: max(1.5rem, calc((100vw - 1072px) / 2)); background: var(--paper); color: var(--ink); }
+.white-section .eyebrow { color: var(--ink); }
+.white-section .game-row { border-top-color: #20342b22; }
+.white-section .game-row p:last-child { color: var(--ink); }
+.white-section .status { border-color: #20342b55; }
+.white-section .game-symbol { color: var(--ink); }
+.white-section .nuclear i { background: #20342b14; }
+.vision-columns { display: grid; grid-template-columns: 1fr; gap: 2.5rem; margin-top: 2.5rem; font-size: 1.12rem; }
+.vision-columns > p:not(.vision-equation) { max-width: none; }
+.vision-equation { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.55em; margin: 0; max-width: none; font-family: "Philosopher", Georgia, serif; font-size: clamp(2.6rem, 4vw, 4.2rem); line-height: 1; }
+.vision-equation img { width: 2.7em; height: auto; flex: 0 0 auto; }
+.approach-section > p:not(.eyebrow) { font-size: 1.12rem; margin-top: 2rem; }
+.about-section { border-top: 1px solid #20342b22; }
+.about-section h2 { margin-bottom: 1.7rem; }
 .prototype-note { margin-top: 1.5rem; padding: 1rem 1.25rem; border-left: 2px solid var(--accent); background: #ffffff08; font-size: .85rem; }
+.white-section .prototype-note { border-left-color: var(--ink); background: #20342b0c; color: var(--ink); }
 .back-link { display: inline-flex; gap: 2rem; align-items: center; min-height: 44px; margin-top: 2rem; }
 footer { display: flex; justify-content: space-between; gap: 1.5rem; padding: 2rem max(1.5rem, calc((100vw - 1072px) / 2)); font-size: .75rem; border-top: 1px solid #f0ead22b; }
+
+/* Four columns cannot hold "Game concepts" at the doubled size below this width. */
+@media (max-width: 1040px) {
+  .navigation-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 999px) {
   /* The SVG stays 325 px wide. A cropped strip leaves a readable text column. */
@@ -195,13 +255,13 @@ footer { display: flex; justify-content: space-between; gap: 1.5rem; padding: 2r
   .trunk { min-height: 90vh; min-height: 90svh; }
   .trunk-note p:last-child { font-size: 1rem; }
   .navigation-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 16px; gap: 10px 12px; }
-  .navigation-inner a { font-size: .8rem; }
+  :root { --nav-button-font-size: 1.6rem; }
   .content-section { padding: 4.5rem 1.5rem; }
   .game-row { grid-template-columns: 1fr auto; gap: 1rem; padding: 2rem 0; }
   .game-symbol { display: none; }
   .status { font-size: .63rem; padding: .3rem .5rem; }
   .game-row p:last-child { font-size: .95rem; }
-  .approach-columns { grid-template-columns: 1fr; gap: 1.5rem; }
+  .vision-columns { gap: 1.5rem; }
   footer { flex-direction: column; gap: .5rem; }
 }
 
