@@ -167,6 +167,14 @@ svg { display: block; }
 .ground { position: relative; height: 356.21px; overflow: clip; background: linear-gradient(var(--sky) 156.21px, var(--earth) 156.21px); }
 .ground-art, .ground-grass, .menu-art { position: absolute; top: 0; left: var(--root-art-left); display: block; width: 1920px; max-width: none; pointer-events: none; }
 .ground-art, .ground-grass { height: 357px; }
+/* Final artwork is the no-JavaScript/reduced-motion fallback. */
+.ground-art[data-root-stage] { opacity: 0; }
+.ground-art[data-root-stage="3"] { opacity: 1; }
+/* Keep the previous stage opaque beneath each incoming image, avoiding a
+   transparency dip in the shared trunk and soil during the crossfade. */
+.root-growth-enabled .ground-art[data-root-stage="1"] { opacity: 1; }
+.root-growth-enabled .ground-art[data-root-stage="2"] { opacity: var(--root-stage-2, 0); }
+.root-growth-enabled .ground-art[data-root-stage="3"] { opacity: var(--root-stage-3, 0); }
 .menu-art { height: 100px; }
 
 #navigation-sentinel { height: 1px; margin-bottom: -1px; }
@@ -188,13 +196,14 @@ svg { display: block; }
 }
 
 .content-section { max-width: 1120px; margin: auto; padding: 7rem 1.5rem; }
+.content-section p { max-width: none; }
 .section-heading { margin-bottom: 3rem; }
 .section-heading > p:last-child { margin-top: 1.8rem; font-size: 1.12rem; }
 .content-section .eyebrow { color: var(--accent); }
 .game-row { padding: 2.5rem 0; display: grid; grid-template-columns: 110px 1fr auto; gap: 2rem; align-items: center; border-top: 1px solid #f0ead245; }
 .game-row .eyebrow { margin-bottom: .7rem; font-size: .65rem; }
 .game-row h3 { margin-bottom: .8rem; }
-.game-row p:last-child { max-width: 56ch; color: #e2ddd1; }
+.game-row p:last-child { color: #e2ddd1; }
 .status { align-self: start; font-size: .72rem; padding: .3rem .7rem; border: 1px solid #f0ead260; border-radius: 2rem; }
 .game-symbol { position: relative; width: 100px; height: 100px; color: var(--accent); }
 .game-symbol i { position: absolute; display: block; }
@@ -216,12 +225,26 @@ svg { display: block; }
 .white-section .game-symbol { color: var(--ink); }
 .white-section .nuclear i { background: #20342b14; }
 .vision-columns { display: grid; grid-template-columns: 1fr; gap: 2.5rem; margin-top: 2.5rem; font-size: 1.12rem; }
-.vision-columns > p:not(.vision-equation) { max-width: none; }
 .vision-equation { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.55em; margin: 0; max-width: none; font-family: "Philosopher", Georgia, serif; font-size: clamp(2.6rem, 4vw, 4.2rem); line-height: 1; }
 .vision-equation img { width: 2.7em; height: auto; flex: 0 0 auto; }
 .approach-section > p:not(.eyebrow) { font-size: 1.12rem; margin-top: 2rem; }
 .about-section { border-top: 1px solid #20342b22; }
 .about-section h2 { margin-bottom: 1.7rem; }
+.about-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); }
+.about-copy { min-width: 0; }
+.about-copy > p:not(.eyebrow) { font-size: 1.12rem; }
+.about-portrait { width: 100%; max-width: 320px; margin: 0; justify-self: end; }
+.about-portrait img, .portrait-placeholder { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .4rem; }
+.about-portrait img { height: auto; }
+.portrait-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; border: 1px solid #20342b30; background: #20342b08; color: #20342b99; }
+.portrait-placeholder svg { width: 45%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.portrait-placeholder span { font-size: .8rem; }
+.about-portrait figcaption { margin-top: .7rem; text-align: center; font-size: .85rem; }
+.about-profiles { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #20342b22; }
+.profile-link { display: flex; flex: 1 1 180px; flex-direction: column; justify-content: center; gap: .25rem; min-height: 64px; padding: .9rem 1.2rem; border: 1px solid #20342b50; border-radius: .25rem; text-decoration: none; }
+.profile-link[href]:hover, .profile-link[href]:focus-visible { background: var(--ink); color: var(--paper); }
+.profile-link[aria-disabled="true"] { border-style: dashed; cursor: default; }
+.profile-pending { font-size: .72rem; opacity: .7; }
 .prototype-note { margin-top: 1.5rem; padding: 1rem 1.25rem; border-left: 2px solid var(--accent); background: #ffffff08; font-size: .85rem; }
 .white-section .prototype-note { border-left-color: var(--ink); background: #20342b0c; color: var(--ink); }
 .back-link { display: inline-flex; gap: 2rem; align-items: center; min-height: 44px; margin-top: 2rem; }
@@ -262,6 +285,9 @@ footer { display: flex; justify-content: space-between; gap: 1.5rem; padding: 2r
   .status { font-size: .63rem; padding: .3rem .5rem; }
   .game-row p:last-child { font-size: .95rem; }
   .vision-columns { gap: 1.5rem; }
+  .about-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .about-portrait { justify-self: center; }
+  .about-profiles { gap: .75rem; }
   footer { flex-direction: column; gap: .5rem; }
 }
 

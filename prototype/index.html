@@ -9,7 +9,9 @@
   <link rel="preload" as="image" href="assets/crown-pattern.svg">
   <link rel="stylesheet" href="styles.css">
   <script src="canopy.js" defer></script>
+  <script src="canopy-motion.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="root-growth.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to the content</a>
@@ -114,13 +116,15 @@
         <div class="trunk-note note-right">
           <!--<p class="eyebrow">02 / The invitation</p>-->
           <h2>We are born.<br>We play.</h2>
-          <p>Games are one of the first ways we get to know the world. They are one of the fundamental ways in which we explore and learn.</p>
+          <p>Games are one of the first ways we get to know the world. They are one of our fundamental ways of exploring and learning.</p>
         </div>
       </section>
 
       <section class="ground" aria-labelledby="ground-heading">
         <h2 class="visually-hidden" id="ground-heading">Different worlds. Shared roots in science.</h2>
-        <img class="ground-art" src="assets/tree_bottom.svg" width="1920" height="357" alt="">
+        <img class="ground-art" data-root-stage="1" src="assets/tree_bottom_1.svg" width="1920" height="357" alt="">
+        <img class="ground-art" data-root-stage="2" src="assets/tree_bottom_2.svg" width="1920" height="357" alt="">
+        <img class="ground-art" data-root-stage="3" src="assets/tree_bottom_3.svg" width="1920" height="357" alt="">
         <!-- Side bands only: 100 tufts within 500 px of each lateral edge. Bases start at y = 200, rise by (1 − scale) × 32 px, then shift by a random ±5 px. Some are mirrored. -->
         <svg class="ground-grass" viewBox="0 0 1920 357" width="1920" height="357" aria-hidden="true" focusable="false">
           <image href="assets/grass_1.svg" x="5.7" y="48.4" width="62.3" height="155.8"/>
@@ -353,7 +357,7 @@
         <p class="eyebrow">The vision</p>
         <h2 id="vision-heading">Simulated natural processes<br>as the mechanics of a game.</h2>
         <div class="vision-columns">
-          <p>We want to take real scientific simulations, distill them without losing their scientific accuracy and use them as the driving enging of a game. We believe that combining simulated scientific processes with engaging game mechanics allows not only for a fun experience, but more importantly has huge potential as an educational tool.</p>
+          <p>We distill real scientific simulations into simpler models that preserves as much scientific accuracy as possible, and use them as the driving engine of a game. We believe that combining simulated scientific processes with engaging game mechanics allows not only for a fun experience, but also has huge untapped potential as an educational tool.</p>
           <p class="vision-equation">
             <img src="assets/simulation.svg" width="200" height="207" alt="A scientific simulation">
             <span aria-hidden="true">+</span>
@@ -367,22 +371,23 @@
         <div class="section-heading">
           <p class="eyebrow">Game concepts</p>
           <h2 id="game-concepts-heading">Worlds we want<br>to make playable.</h2>
-          <p>Each begins with a natural process and an invitation to experiment.</p>
+          <p>We are aiming for natural processes that easily lend themselves to be the base mechanism of a game.</p>
         </div>
         <div class="game-list">
           <article class="game-row">
             <div class="game-symbol atomic" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div><p class="eyebrow">Atoms · Chemistry · Materials</p><h3>Atomic Playground</h3><p>Explore how simple interactions can lead to surprising structures, from the behavior of matter to the patterns of crystal growth.</p></div>
+            <div><p class="eyebrow">Quantum Physics · Chemistry · Geology</p><h3>Atomic interactions</h3><p>
+              Using simulations of atomic interactions, explore the quantum world, understand how different elements lead to the formation of complex molecules, and how crystals grow.</p></div>
             <span class="status">Concept</span>
           </article>
           <article class="game-row">
             <div class="game-symbol nuclear" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div><p class="eyebrow">Nuclei · Isotopes · Transformations</p><h3>Nuclear Assembly</h3><p>Explore how changing the contents of a nucleus changes its identity and behavior. Discover patterns in stability and transformation.</p></div>
+            <div><p class="eyebrow">Nuclei · Isotopes · Decay</p><h3>Nuclear processes</h3><p>Explore the periodic table of nuclei, understand how processes which occur in stars and how the collision of atoms leads to the formation of new elements.</p></div>
             <span class="status">Concept</span>
           </article>
           <article class="game-row">
             <div class="game-symbol airflow" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div><p class="eyebrow">Airflow · Turbulence · Flight</p><h3>Flight concept</h3><p>What if you could see the air around your aircraft? Find your way through a world of currents, thermals, and turbulence.</p></div>
+            <div><p class="eyebrow">Aerodynamics · Airflow · Turbulence</p><h3>Flight concept</h3><p>What if you could see the turbulence around your aircraft? Find your way through a world of currents, thermals, and turbulence.</p></div>
             <span class="status">Concept</span>
           </article>
         </div>
@@ -390,16 +395,32 @@
 
       <section class="content-section approach-section" id="approach" aria-labelledby="approach-heading">
         <p class="eyebrow">Our approach</p>
-        <h2 id="approach-heading">Reach it one<br>experiment at a time.</h2>
-        <p>Choose a natural process, find the choices in its rules, and build a game around them.</p>
-        <p>The first concepts look toward atoms, nuclei, and flight. The next step is to make one of them playable.</p>
+        <h2 id="approach-heading">To educate, or<br>To entertain?</h2>
+        <p>When universities, museum or institution are creating science based games, they tend to take a pedagogical tone which often alienates people not interested in science.</p>
+        <p>On the other hand, game studios are usually not interested in setting out educational goals, as they are focused on creating a profitable product, that attracts customers.</p>
+        <p>
+          We believe that in between these two worlds, there is a niche where our approach lies. <b> We are attempting to prove that science is fun, by constructing the necessary tools to make it interactive and bringing it to the fingertips of users.</b>
+        </p>
       </section>
 
       <section class="content-section white-section about-section" id="about" aria-labelledby="about-heading">
-        <p class="eyebrow">About</p>
-        <h2 id="about-heading">Bring your curiosity.</h2>
-        <p>Interested in games, science, or helping connect the two?</p>
-        <p class="prototype-note">Prototype note: the production page will link to your verified public email address. No address has been supplied yet.</p>
+        <div class="about-layout">
+          <div class="about-copy">
+            <p class="eyebrow">About</p>
+            <h2 id="about-heading">Who we are.</h2>
+            <p>Hi! I'm Eduard Zsurka, a physisict who had a cathartic experience at the end of their PhD, and realized that showing that science is interesting through games might be a worthwile endeavor. The educational foundry is my idea, and I've been working on it since October 2026, and as of now I am the only person behind it.</p>
+          </div>
+          <figure class="about-portrait">
+            <img src="assets/image1.png" alt="Eduard Zsurka" width="794" height="769" loading="lazy">
+            <figcaption>Eduard Zsurka</figcaption>
+          </figure>
+        </div>
+        <div class="about-profiles" aria-label="Professional profiles and CV">
+          <a class="profile-link" href="https://www.linkedin.com/in/eduardzsurka"><span>LinkedIn</span></a>
+          <a class="profile-link" href="https://scholar.google.com/citations?hl=en&amp;user=MLXsbZ0AAAAJ"><span>Google Scholar</span></a>
+          <a class="profile-link" href="assets/CV_Zsurka_2026.pdf" download><span>Download CV</span></a>
+        </div>
+        <!--<p class="prototype-note">Prototype note: the production page will link to your verified public email address. No address has been supplied yet.</p>-->
         <a class="back-link" href="#top">Back to the canopy <span aria-hidden="true">↑</span></a>
       </section>
     </div>

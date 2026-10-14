@@ -62,3 +62,35 @@ Integrated unchanged copies of `tree_bottom.svg`, `menu_bar_background.svg`, and
 Firefox filesystem-preview checks passed at widths 1920, 1440, 1360, 1359, 1024, 999, 719, 390, and 320 px. At desktop widths, measured button bottom-left positions match x = 330.2, 650.4, 971.9, 1293.4 and y = 100 in the menu SVG canvas, within 0.05 px. Checked image decoding, root-piece alignment, trunk axis, minimum 44 px link targets, no horizontal overflow, the preserved whole-leaf canopy, sticky navigation, and unobscured anchor destinations. The narrow-screen links reflow into four columns, then two rows, rather than being cropped. Live resizing 1920 → 390 → 1440 also passed.
 
 Inspected desktop and mobile screenshots of the assembled artwork, including the corrected trunk-to-base join. Verified copied SVGs match the originals byte-for-byte, all local image/script references exist, HTML/SVG IDs are unique, and fragment targets resolve. Script syntax passes. Chrome/Safari and real-device checks were not performed.
+
+## Optional canopy scroll inertia
+
+Added `canopy-motion.js` as a separate enhancement; the static canopy renderer, saved tile, and original leaf SVGs were not edited. Pivots use source viewBox coordinates: leaf_1 bottom-left (25,25), leaf_2 (25,25), leaf_3 (12.5,12.5), converted through each leaf’s original scale and rotation.
+
+Firefox browser checks independently reconstructed all 115 desktop pivots and confirmed they remain stationary during rotation. Simulated slow and faster scrolling produced stronger deflection at higher speed; reverse scrolling reversed the signed response. Leaves returned to exact original transforms after settling. Checked leaf bounds against the lower crown curve during motion, responsive rebuilding at 390 px, and the static `?canopy-motion=off` fallback (30 static mobile leaf instances, no motion wrappers). A simulated reduced-motion media preference kept leaves still during scrolling. JavaScript syntax passed. Native OS preference switching, real-device feel, and Chrome/Safari were not tested.
+
+## Visible scroll response correction
+
+Investigated the reported invisible animation. Chromium (installed Brave) initialized the motion groups without JavaScript errors, and the foliage layer’s computed background image was `none`, so the static image was not covering the moving vectors. The original response was too small: the previous Firefox harness measured roughly 0.06° mean slow-scroll deflection and 0.28° for faster scrolling.
+
+Increased scroll sensitivity and spring responsiveness, added bounded torque gain, and raised the travel cap to 12 px with the existing edge-containment checks. Used indexed SVGTransformList access for browser compatibility. The static assets and CSS layering were preserved.
+
+Firefox and Chromium passed pivot invariance, lower-edge containment during motion, settling, direction reversal, mobile resizing, and static-query fallback checks. The same slow-scroll exercise now produces about 1.2° mean deflection in both browsers; faster scrolling produces about 3.5–4.3°. The simulated reduced-motion check still keeps leaves static. Safari and real-device input were not tested.
+
+## Oscillating return to equilibrium
+
+Changed the motion to an explicitly forced, underdamped torsional spring: acceleration = scrollForce × filtered scroll speed − stiffness × angle − damping × angular velocity. The equilibrium is fixed at zero. Lower damping allows visible repeated crossings after scrolling stops; a bounded travel stop prevents hidden energy buildup during extreme inputs while preserving the existing edge limits.
+
+Firefox checks verified the original pivot positions, stronger response at higher scroll speeds, reversal of the applied response, and 5–6 measurable equilibrium crossings after release. The tail amplitude fell below 1% of the initial release amplitude and all transforms eventually returned to their exact static state. Lower-edge containment passed during both forcing and free oscillation. Responsive rebuilding at 390 px and the static-query fallback also passed. This change was checked in Firefox; earlier Chromium coverage applies to the unchanged rendering and layer setup.
+
+## Three-stage root crossfade
+
+Replaced the missing single `tree_bottom.svg` reference with the supplied `tree_bottom_1.svg`, `tree_bottom_2.svg`, and `tree_bottom_3.svg`, preserving their native dimensions, the grass overlay, trunk positioning, and navigation. Added scroll-scrubbed incoming-image fades with the final stage as the static/reduced-motion fallback.
+
+Firefox checks passed at 1440 × 900 and 390 × 844. Verified image decoding and identical stage geometry; opacity samples at progress 0, 0.25, 0.5, 0.75, and 1; the same samples in reverse; final-stage visibility before/while the menu sticks; no horizontal overflow; static fallback CSS; and a simulated reduced-motion preference. JavaScript syntax passed. Browser crossfade compositing keeps the previous stage opaque beneath the incoming stage so unchanged trunk/soil regions do not dim halfway through a transition.
+
+## About layout and editable placeholders
+
+Preserved the user’s About copy in a left text column and added a right portrait placeholder, with inactive LinkedIn, Google Scholar, and downloadable-CV slots underneath. HTML comments and the root README explain how to insert the actual portrait, URLs, and PDF. No personal links, photos, or CV content were invented.
+
+Firefox layout checks passed at 1440, 768, 390, and 320 px: desktop/tablet columns do not overlap, mobile stacks the portrait below the text, profile placeholders follow the complete layout, and there is no horizontal overflow. Confirmed all three pending links have no href and are marked disabled. Visually inspected the desktop layout.

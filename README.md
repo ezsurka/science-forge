@@ -39,3 +39,7 @@ The prototype combines your supplied crown, trunk, root, and menu SVG artwork wi
 4. A domain and hosting choice when it is time to launch.
 
 The kit is local planning material. No website has been registered or published.
+
+## About photo and profiles
+
+The About section in `prototype/index.html` uses `prototype/assets/image1.png`, your LinkedIn and Google Scholar URLs, and `prototype/assets/CV_Zsurka_2026.pdf` for the downloadable CV. The supplied files are copied unchanged from the project root. Update the copies in `prototype/assets/` when replacing them. The portrait slot uses a 4:5 crop.

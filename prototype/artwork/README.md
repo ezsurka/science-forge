@@ -69,9 +69,9 @@ Adjust `--crown-edge-height` on `.canopy` in `../styles.css` to change the depth
 
 ## Ground, root ends, and custom navigation
 
-The prototype uses unchanged copies of the supplied `tree_bottom.svg`, `menu_bar_background.svg`, and `button_1.svg` through `button_4.svg` in `../assets/`. The old separate ground/root placeholder illustrations are removed. When replacing an original in the project root, copy the updated file into `prototype/assets/` as well.
+The prototype uses unchanged copies of the supplied `tree_bottom_3.svg`, `menu_bar_background.svg`, and `button_1.svg` through `button_4.svg` in `../assets/`. The old separate ground/root placeholder illustrations are removed. When replacing an original in the project root, copy the updated file into `prototype/assets/` as well.
 
-Both root pieces share a **1920 px-wide canvas**, displayed at native size. The trunk’s left edge is **x = 797.9 px** in this same canvas, controlled by `--trunk-art-x` in `../styles.css`. Both bark sections use this offset; the mobile crop moves the connected artwork together. `tree_bottom.svg` is 357 px tall; its final 0.79 px of empty canvas is trimmed in CSS to join the 100 px-tall menu background. The trunk repeat ends at its native bottom edge to meet the base, and JavaScript synchronizes the crown-edge repeat phase when the trunk height changes. The trunk remains 325 × 1080 px per repeat.
+Both root pieces share a **1920 px-wide canvas**, displayed at native size. The trunk’s left edge is **x = 797.9 px** in this same canvas, controlled by `--trunk-art-x` in `../styles.css`. Both bark sections use this offset; the mobile crop moves the connected artwork together. `tree_bottom_3.svg` is 357 px tall; its final 0.79 px of empty canvas is trimmed in CSS to join the 100 px-tall menu background. The trunk repeat ends at its native bottom edge to meet the base, and JavaScript synchronizes the crown-edge repeat phase when the trunk height changes. The trunk remains 325 × 1080 px per repeat.
 
 At viewport widths of 1360 px and above, the root canvas is centered and the links use these **bottom-left coordinates relative to the menu SVG**, with y increasing down from its top:
 
@@ -85,3 +85,29 @@ At viewport widths of 1360 px and above, the root canvas is centered and the lin
 These values are editable on the links in `../index.html`. Below 1360 px, buttons reflow into four equal columns; below 720 px, they use two rows. Their original SVG proportions are preserved, and each link has a minimum 44 px touch height. Below 1000 px, both root pieces share the trunk's leftward offset, preserving the connection to the cropped, full-size trunk. The root ends and custom buttons stay together when the menu sticks to the top.
 
 The underground background is `--earth: #79675c`; accents use `--accent: #f0ead2` in `../styles.css`. SVG fills/strokes already match these supplied colors. Text labels remain HTML links, so keyboard navigation and anchor destinations work independently of the artwork.
+
+## Optional scroll inertia experiment
+
+`../canopy-motion.js` adds temporary rotation wrappers around the whole leaves produced by `canopy.js`. The saved `crown-pattern.svg`, source leaf SVGs, and static renderer are unchanged. The motion script can be removed from `index.html` without affecting the standard canopy.
+
+For an immediate comparison, open `prototype/index.html?canopy-motion=off` (or append `?canopy-motion=off` to its local server URL). The normal URL enables the experiment. Reduced-motion preferences keep the leaves stationary.
+
+Pivot coordinates use original SVG viewBox pixels, measured right and up from the bottom-left:
+
+| Leaf | Bottom-left pivot | Equivalent SVG top-left coordinates |
+| --- | --- | --- |
+| `leaf_1` | (25, 25) | (25, 125) |
+| `leaf_2` | (25, 25) | (25, 67) |
+| `leaf_3` | (12.5, 12.5) | (12.5, 137.5) |
+
+The script applies the saved placement, rotation, and shared scale to these pivots. Vertical scroll speed applies a signed force to an underdamped torsional spring; the rotation direction depends on which side of its pivot each leaf extends toward. Leaves lag opposite the page content’s movement, reverse their deflection with scrolling, and swing past their original poses several times with decreasing amplitude before settling. The resting angle remains fixed at zero; the scroll force is `scrollForce × scrollSpeed`, opposed by restoring torque and damping. There is no continuous idle animation.
+
+Tune the `settings` object near the top of `canopy-motion.js`: `scrollForce` controls sensitivity (higher values apply a stronger force), `stiffness` controls swing frequency and `damping` controls how quickly oscillations decay, `torqueGain` increases the visible rotational response, and `maxDegrees`/`maxTravel` cap movement. Current caps are 20 degrees and 12 SVG/CSS pixels of displacement; whichever is smaller applies, and leaves near the outline receive additional boundary checks. The active layer rebuilds after responsive layout changes, pauses outside the viewport or in a hidden tab, and respects `prefers-reduced-motion`.
+
+## Scroll crossfade through root stages
+
+`../root-growth.js` fades the supplied `tree_bottom_1.svg` → `tree_bottom_2.svg` → `tree_bottom_3.svg` in order. All three remain at their shared native 1920 × 357 size and horizontal offset; the existing grass overlay stays above them. Edit these assets directly in `prototype/assets/`.
+
+The transition starts when the ground section’s top reaches 90% of viewport height and finishes at 15%. Adjust `settings.start` and `settings.end` in `root-growth.js` to change that scroll range. The first half fades in stage 2 over stage 1; the second fades in stage 3 over stage 2. Keeping the outgoing stage opaque avoids a transparency dip in the common trunk and soil. Scrolling upward reverses the sequence without a separate timed animation.
+
+All stages are decoded before the effect is enabled. Stage 3 is the static fallback when JavaScript is disabled, reduced motion is preferred, or an intermediate asset fails to load. The obsolete `assets/tree_bottom.svg` reference has been replaced.
