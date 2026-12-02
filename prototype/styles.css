@@ -218,6 +218,10 @@ svg { display: block; }
 .white-section .game-row { border-top-color: #20342b22; }
 .white-section .game-row p:last-child { color: var(--ink); }
 .white-section .status { border-color: #20342b55; }
+.game-actions { display: grid; justify-items: end; align-self: stretch; align-content: space-between; gap: 1rem; }
+.learn-more { font: inherit; color: var(--paper); background: var(--ink); border: 0; border-radius: 2rem; padding: .5rem .85rem; cursor: pointer; }
+.learn-more:hover { background: var(--forest); }
+.learn-more:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .white-section .game-symbol { color: var(--ink); }
 .white-section .nuclear i { background: #20342b14; }
 .vision-columns { display: grid; grid-template-columns: 1fr; gap: 2.5rem; margin-top: 2.5rem; font-size: 1.12rem; }
@@ -279,7 +283,7 @@ footer { display: flex; justify-content: space-between; gap: 1.5rem; padding: 2r
   .game-row { grid-template-columns: 1fr auto; gap: 1rem; padding: 2rem 0; }
   .game-symbol { display: none; }
   .status { font-size: .63rem; padding: .3rem .5rem; }
-  .game-row p:last-child { font-size: .95rem; }
+  .game-row p, .learn-more { font-size: .95rem; }
   .vision-columns { gap: 1.5rem; }
   .about-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .about-portrait { justify-self: center; }
