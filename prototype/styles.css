@@ -200,17 +200,13 @@ svg { display: block; }
 .section-heading { margin-bottom: 3rem; }
 .section-heading > p:last-child { margin-top: 1.8rem; font-size: 1.12rem; }
 .content-section .eyebrow { color: var(--accent); }
-.game-row { padding: 2.5rem 0; display: grid; grid-template-columns: 110px 1fr auto; gap: 2rem; align-items: center; border-top: 1px solid #f0ead245; }
-.game-row .eyebrow { margin-bottom: .7rem; font-size: .65rem; }
+.game-row { padding: 2.5rem 0; display: grid; grid-template-columns: 120px 1fr auto; gap: 2rem; align-items: center; border-top: 1px solid #f0ead245; }
 .game-row h3 { margin-bottom: .8rem; }
 .game-row p:last-child { color: #e2ddd1; }
 .status { align-self: start; font-size: .72rem; padding: .3rem .7rem; border: 1px solid #f0ead260; border-radius: 2rem; }
 .game-symbol { position: relative; width: 100px; height: 100px; color: var(--accent); }
 .game-symbol i { position: absolute; display: block; }
-.atomic i { width: 86px; height: 35px; border: 1px solid currentColor; border-radius: 50%; top: 32px; left: 7px; transform: rotate(-30deg); }
-.atomic i:nth-child(2) { transform: rotate(30deg); }
-.atomic i:nth-child(3) { transform: rotate(90deg); }
-.atomic::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: currentColor; top: 45px; left: 45px; }
+.game-icon { box-sizing: content-box; border: 10px solid var(--earth); border-radius: 20px; }
 .nuclear i { width: 38px; height: 38px; border: 1px solid currentColor; border-radius: 50%; top: 16px; left: 31px; background: #f0ead220; }
 .nuclear i:nth-child(2) { top: 42px; left: 16px; }
 .nuclear i:nth-child(3) { top: 42px; left: 46px; }
