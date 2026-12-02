@@ -2,7 +2,7 @@
 
 ## 1. The experience
 
-Build a continuous illustrated descent through one tree. At the top, visitors encounter a lush green canopy and **“Welcome to the educational foundry”**. As they scroll, the crown opens, the trunk carries a short statement of the studio's purpose, and the ground reveals a branching root system. Four ordinary navigation links sit in the spaces between the root ends. Continued scrolling brings those links to the top, where they remain available above the homepage content.
+Build a continuous illustrated descent through one tree. At the top, visitors encounter a lush green canopy and **“Welcome to Science Forge”**. As they scroll, the crown opens, the trunk carries a short statement of the studio's purpose, and the ground reveals a branching root system. Four ordinary navigation links sit in the spaces between the root ends. Continued scrolling brings those links to the top, where they remain available above the homepage content.
 
 The tree is a visual metaphor for connected fields of science, not a claim that every game is about ecology. Make the atomic, nuclear, and flight concepts visible in the content immediately after the roots. Use the trunk copy to explain the connection: many different games, each growing from a natural process.
 
@@ -171,7 +171,7 @@ site/
     images/tree/…
     images/games/…
     icons/favicon.svg
-    social/educational-foundry.jpg
+    social/science-forge.jpg
   robots.txt
   sitemap.xml
 ```

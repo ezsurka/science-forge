@@ -1,4 +1,4 @@
-# Educational Foundry — website build kit
+# Science Forge — website build kit
 
 A plan and working scroll study for the journey from tree crown to roots. Based on your supplied studio concept: build engaging games around simulated natural processes, then help players discover the science through their experience.
 

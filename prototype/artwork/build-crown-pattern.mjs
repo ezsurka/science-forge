@@ -128,7 +128,7 @@ for (const [index, placement] of placements.entries()) {
 }
 // Reuse the same placements at tile boundaries; the browser clips the tile.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-  <title>Educational Foundry — densely packed vector leaves</title>
+  <title>Science Forge — densely packed vector leaves</title>
   <desc>Seamless fixed-size tile using the three supplied SVG leaves. Every leaf has an editable translate, rotate and scale transform. No spirals or blank center.</desc>
   <defs>
 ${definitions.join('\n')}

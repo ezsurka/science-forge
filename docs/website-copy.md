@@ -4,13 +4,13 @@ All copy below is proposed. It is based on your concept document, not evidence t
 
 ## Home
 
-**Browser title:** Educational Foundry — Games rooted in science
+**Browser title:** Science Forge — Games rooted in science
 
 **Meta description:** Discover a vision for games built around natural processes, from atomic interactions and crystal growth to nuclear transformations and flight.
 
-**Wordmark:** Educational Foundry
+**Wordmark:** Science Forge
 
-**Hero h1:** Welcome to the educational foundry
+**Hero h1:** Welcome to Science Forge
 
 **Hero supporting text:** Games rooted in science. Discovery through play.
 
@@ -52,7 +52,7 @@ Use the three game summaries below. Label each “Concept”; use “Explore the
 
 **h1:** Worlds to explore
 
-**Introduction:** Each concept starts with a natural process and a way to play with it. These are early ideas for future games, shared here to show the direction of Educational Foundry.
+**Introduction:** Each concept starts with a natural process and a way to play with it. These are early ideas for future games, shared here to show the direction of Science Forge.
 
 ### Atomic Playground
 
@@ -120,7 +120,7 @@ Do not turn these possibilities into empty game detail pages or a dated delivery
 
 **h1:** The science is part of the play.
 
-**Opening:** Educational Foundry begins with a belief: interacting with an idea can make it worth exploring. Our aim is to create games where a simulated natural process supplies the rules and players have good reasons to experiment.
+**Opening:** Science Forge begins with a belief: interacting with an idea can make it worth exploring. Our aim is to create games where a simulated natural process supplies the rules and players have good reasons to experiment.
 
 **1. Begin with a natural process.** Choose a process with patterns players can observe and influence. Define what the model should capture and what it leaves out.
 
@@ -140,7 +140,7 @@ Avoid claims that these proposed games improve retention or outperform another t
 
 **h1:** A studio idea with roots in curiosity.
 
-**Copy:** Educational Foundry is a vision for an independent educational game studio exploring a question: how can we turn natural processes into games people want to play?
+**Copy:** Science Forge is a vision for an independent educational game studio exploring a question: how can we turn natural processes into games people want to play?
 
 The starting point is the simulation. Around it, we want to build worlds that invite experimentation, reward attention, and make room for discovery across different fields of science.
 
@@ -154,11 +154,11 @@ Our first concepts look toward atomic interactions, nuclear transformations, and
 
 **h1:** Bring your curiosity.
 
-**Copy:** Have a question, an idea for collaboration, or a perspective from science, game design, or education? Get in touch with Educational Foundry.
+**Copy:** Have a question, an idea for collaboration, or a perspective from science, game design, or education? Get in touch with Science Forge.
 
 **Action:** Email the studio
 
-**Destination to supply:** A verified public email address. Use a real `mailto:` link with a short optional subject, such as “Educational Foundry enquiry”. Do not publish a guessed address or a nonfunctional contact form.
+**Destination to supply:** A verified public email address. Use a real `mailto:` link with a short optional subject, such as “Science Forge enquiry”. Do not publish a guessed address or a nonfunctional contact form.
 
 **Prompt text:** Tell us what you're interested in and a little about what you'd like to explore together.
 
@@ -166,7 +166,7 @@ No implied reply deadline, hiring claim, funding claim, or active mailing list i
 
 ## Footer and small interface copy
 
-- Brand: Educational Foundry
+- Brand: Science Forge
 - Tagline: Games rooted in science.
 - Links: Games · Our approach · Studio · Contact · Back to the canopy
 - A short game status legend, if needed: “Concept — an idea being explored; no playable release announced.”

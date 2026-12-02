@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
-  <title>Educational Foundry — densely packed vector leaves</title>
+  <title>Science Forge — densely packed vector leaves</title>
   <desc>Seamless fixed-size tile using the three supplied SVG leaves. Every leaf has an editable translate, rotate and scale transform. No spirals or blank center.</desc>
   <defs>
     <g id="leaf_1" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" transform="translate(-75 -75)">
