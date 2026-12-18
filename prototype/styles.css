@@ -206,7 +206,10 @@ svg { display: block; }
 .status { align-self: start; font-size: .72rem; padding: .3rem .7rem; border: 1px solid #f0ead260; border-radius: 2rem; }
 .game-symbol { position: relative; width: 100px; height: 100px; color: var(--accent); }
 .game-symbol i { position: absolute; display: block; }
-.game-icon { box-sizing: content-box; border: 10px solid var(--earth); border-radius: 20px; }
+.game-icon {
+  border-radius: 24px;
+  clip-path: path("M 50 0 C 66 0 84 2 91 9 C 98 16 100 34 100 50 C 100 66 98 84 91 91 C 84 98 66 100 50 100 C 34 100 16 98 9 91 C 2 84 0 66 0 50 C 0 34 2 16 9 9 C 16 2 34 0 50 0 Z");
+}
 .nuclear i { width: 38px; height: 38px; border: 1px solid currentColor; border-radius: 50%; top: 16px; left: 31px; background: #f0ead220; }
 .nuclear i:nth-child(2) { top: 42px; left: 16px; }
 .nuclear i:nth-child(3) { top: 42px; left: 46px; }
